@@ -1,0 +1,31 @@
+# Prints the vase again every morning, with yesterday's contributions in it.
+name: Print the vase
+
+on:
+  schedule:
+    - cron: "37 4 * * *"      # 04:37 UTC, a quiet minute
+  workflow_dispatch:          # the "Run workflow" button
+  push:
+    branches: [main]
+    paths: ["tools/vase.py"]
+
+permissions:
+  contents: write
+
+concurrency: vase
+
+jobs:
+  print:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch the numbers and draw
+        run: python3 tools/vase.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save it if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add art README.md tools/contributions.json
+          git diff --cached --quiet || (git commit -m "The vase, $(date -u +'%-d %B %Y')" && git push)

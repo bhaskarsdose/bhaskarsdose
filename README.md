@@ -8,7 +8,7 @@ I make everyday objects **interactive from the material up**: a mug that senses 
 
 **The vase** is my GitHub history, printed in clay. Each layer is one month, from the first at the foot to this one at the rim. It is wide where I was busy here, and copper marks the days. The slim neck is 2022 to 2025: I moved to Copenhagen for the PhD and made things out of plastic and porcelain instead of repositories. The nozzle stands over today, and the vase is printed anew every morning.
 
-<sub><!-- contributions -->375 contributions on 91 days since May 2018, 96 of them this year.<!-- /contributions --><br><!-- repositories -->20 public repositories of my own, most of them in C++, Python, Swift and C.<!-- /repositories --></sub>
+<sub><!-- contributions -->377 contributions on 91 days since May 2018, 98 of them this year.<!-- /contributions --><br><!-- repositories -->20 public repositories of my own, most of them in C++, Python, Swift and C.<!-- /repositories --></sub>
 
 [Website](https://www.bhaskar-dutt.com) · [Papers](https://www.bhaskar-dutt.com/#publications) · [CV](https://github.com/bhaskarsdose/Bhaskar-CV) · [Scholar](https://scholar.google.com/citations?user=TYxeYSoAAAAJ&hl=en) · [LinkedIn](https://www.linkedin.com/in/bhaskarsdose/)
 

@@ -3,7 +3,8 @@ name: Print the vase
 
 on:
   schedule:
-    - cron: "37 4 * * *"      # 04:37 UTC, a quiet minute
+    - cron: "41 4 * * *"      # 04:41 UTC, a quiet minute
+    - cron: "13 10 * * *"     # and once more: GitHub sometimes leaves a scheduled run out. If the first one ran, this changes nothing
   workflow_dispatch:          # the "Run workflow" button
   push:
     branches: [main]

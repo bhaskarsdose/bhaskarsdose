@@ -30,10 +30,11 @@ WALL = 6
 SEEN = 26                        # how many layers below the rim can be seen into
 TURN = 80                        # seconds for one turn
 
+# the copper is that of the line below the vase (tools/materials.py): the metal, its shaded edge, the light on it
 THEMES = {
-    "light": dict(ink="#1f2328", soft="#59636e", edge="#1f2328", copper="#b05f2a", clay=("#f1ebdf", "#ffffff", "#dfd6c5"),
+    "light": dict(ink="#1f2328", soft="#59636e", edge="#1f2328", copper="#bd7249", shade="#6f3a1f", shine="#ffd9c0", clay=("#f1ebdf", "#ffffff", "#dfd6c5"),
                   inside=("#efe9dd", "#cfc5b1"), bead="#faf7f0", line=.62),
-    "dark": dict(ink="#f0f6fc", soft="#9198a1", edge="#1a1d21", copper="#b8622b", clay=("#dcd5c8", "#f4efe6", "#bfb5a3"),
+    "dark": dict(ink="#f0f6fc", soft="#9198a1", edge="#1a1d21", copper="#c97e53", shade="#7c4527", shine="#ffe2cd", clay=("#dcd5c8", "#f4efe6", "#bfb5a3"),
                  inside=("#cdc5b6", "#857b6b"), bead="#f4efe6", line=.72),
 }
 
@@ -194,7 +195,7 @@ def draw(vase, theme):
         % (WIDTH, HEIGHT, WIDTH, HEIGHT, "A vase printed from %d contributions" % vase.total))
     add("<style>"
         ".l{fill:url(#clay);stroke:%(edge)s;stroke-opacity:%(line)s;stroke-width:.75}.i,.w{stroke:none}.i{fill:url(#in)}.e{fill:none}"
-        ".k{fill:none;stroke:%(copper)s;stroke-width:3.1;stroke-linecap:round;vector-effect:non-scaling-stroke}"
+        ".k path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}.k1{stroke:%(shade)s;stroke-width:3.5}.k2{stroke:%(copper)s;stroke-width:2.5}.k3{stroke:%(shine)s;stroke-width:.75}"
         ".p,.q{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}.p{stroke:%(edge)s;stroke-width:5.8;stroke-opacity:.75}"
         ".q{stroke:%(bead)s;stroke-width:4.3}"
         ".n{fill:url(#clay);stroke:%(edge)s;stroke-opacity:.8;stroke-width:.9;stroke-linejoin:round}"
@@ -246,8 +247,8 @@ def draw(vase, theme):
                     q = r - WALL / 2 if unfinished else r
                 marks += arc(q, a, b)
         if marks:
-            add('<g transform="translate(%d %s) scale(1 %s)"><g class="f" style="%s"><path class="k t" d="%s"/></g></g>'
-                % (AXIS, num(y + vase.step / 2 if last and unfinished else y), TILT, wait, marks))
+            add('<g transform="translate(%d %s) scale(1 %s)"><g class="f" style="%s"><g class="k t"><path class="k1" d="%s"/><path class="k2" d="%s"/><path class="k3" d="%s"/></g></g></g>'
+                % (AXIS, num(y + vase.step / 2 if last and unfinished else y), TILT, wait, marks, marks, marks))
 
     # the nozzle stands over the open end of this month's layer and goes round with it, upright all the way
     end, r, y = math.degrees(day_angle(vase.today.day, vase.months[-1])), vase.radius[-1] - WALL / 2, vase.height(n - 1)

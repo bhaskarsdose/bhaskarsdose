@@ -7,24 +7,38 @@ It is one drawing, cut into three tiles: side by side on a wide screen the line 
 tiles stand below each other and the line goes on like a line of text. It is drawn after the figure of "From Plastic to
 Porcelain and Beyond" (UIST 2026 Doctoral Symposium). Nothing in it depends on numbers from outside, so it only has to
 run again when the drawing itself changes.
+
+The colours are those of the real things: copper is copper, the current is blue and white like a small electric arc, the
+heater glows from dark red to orange while it warms the cup, and the steam is grey. It is the same drawing as on
+bhaskar-dutt.com.
 """
-import math, os
+import math, os, random
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H = 846, 262
 TILES = (("signals", 0), ("materials", 282), ("form", 564))      # name, and where it is cut out; each is 282 wide
 TILT = .45                              # how far we look down on the things: 0 is from the side, 1 is from above
 DROP = math.sqrt(1 - TILT * TILT)
-LOOP = 11.0                             # seconds from one signal to the next
+LOOP = 11.0                             # seconds from one current to the next
 SPEED = 270.0                           # how fast it travels, in pixels a second
-DASH = 46                               # how long it is
+GLOW = ((74, 19, .065, "far"), (64, 12.5, .12, "glow"), (54, 7, .24, "glow"))     # the glow around it, from the outside in:
+#        length, width, strength, colour. Three thin veils have no edge that one could see.
+TAIL = GLOW[0][0]
 WAVE = 5.5                              # seconds for one wave through the weave
 
+# cu: the copper, its shaded edge, the light on it, and two tones between. el: the current, its white core, its glow, the
+# violet fringe, and a strip lit by it. red, hot: the heater when it begins to glow and when it is hot.
 THEMES = {
-    "light": dict(ink="#1f2328", soft="#59636e", edge="#1f2328", copper="#b05f2a", hot="#ff9440", clay=("#f1ebdf", "#ffffff", "#dfd6c5"),
-                  side="#ebe4d6", inside=("#f1ebdf", "#cfc5b1"), line=.62),
-    "dark": dict(ink="#f0f6fc", soft="#9198a1", edge="#1a1d21", copper="#c2682e", hot="#ffa257", clay=("#dcd5c8", "#f4efe6", "#bfb5a3"),
-                 side="#cfc7b8", inside=("#cdc5b6", "#857b6b"), line=.72),
+    "light": dict(ink="#1f2328", soft="#59636e", edge="#1f2328", clay=("#f1ebdf", "#ffffff", "#dfd6c5"),
+                  side="#ebe4d6", inside=("#f1ebdf", "#cfc5b1"), line=.62,
+                  cu="#bd7249", cu_dark="#6f3a1f", cu_light="#ffd9c0", cu_soft="#dc9d78", cu_deep="#98552f",
+                  el="#2478ff", el_core="#f6fbff", el_glow="#57a8ff", el_far="#8c8bff", el_lit="#b9deff",
+                  red="#b3200f", hot="#ff5a1f", steam="#8b949b"),
+    "dark": dict(ink="#f0f6fc", soft="#9198a1", edge="#1a1d21", clay=("#dcd5c8", "#f4efe6", "#bfb5a3"),
+                 side="#cfc7b8", inside=("#cdc5b6", "#857b6b"), line=.72,
+                 cu="#c97e53", cu_dark="#7c4527", cu_light="#ffe2cd", cu_soft="#e0a683", cu_deep="#a5623b",
+                 el="#4a97ff", el_core="#ffffff", el_glow="#62b0ff", el_far="#8a86ff", el_lit="#cfe8ff",
+                 red="#c22a14", hot="#ff6a2b", steam="#b9c0c6"),
 }
 
 
@@ -50,6 +64,23 @@ def bend(a, b, c, d, n=26):
         k = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3)
         out.append(tuple(sum(w * p[q] for w, p in zip(k, (a, b, c, d))) for q in (0, 1)))
     return out
+
+
+def crackle(points, far=3.6, seed=1):
+    """The way a spark takes beside a line: from one end to the other in short, uneven steps, never quite on it."""
+    r, total, at, out = random.Random(seed), length(points), 0.0, [points[0]]
+    walk = [(0.0, points[0])]
+    for a, b in zip(points, points[1:]):
+        walk.append((walk[-1][0] + math.dist(a, b), b))
+    while True:
+        at += r.uniform(3.5, 8.5)
+        if at >= total - 3:
+            return out + [points[-1]]
+        k = next(i for i, (d, _) in enumerate(walk) if d >= at)
+        (d0, a), (d1, b) = walk[k - 1], walk[k]
+        t, off = (at - d0) / (d1 - d0), r.uniform(-far, far)
+        n = math.dist(a, b) or 1
+        out.append((a[0] + (b[0] - a[0]) * t - (b[1] - a[1]) / n * off, a[1] + (b[1] - a[1]) * t + (b[0] - a[0]) / n * off))
 
 
 class Place:
@@ -109,7 +140,7 @@ def cup(o, p, high=104, step=3.6, thick=6):
         (x, y), (_, y2) = p.at(0, 0, z), p.at(0, 0, up * step)
         inner, near = ellipse(p, r[i] - thick, z), "M%s %sA%s %s 0 0 0 %s %s" % tuple(num(v) for v in (x - r[i], y, r[i], r[i] * TILT, x + r[i], y))
         if i == n:
-            o.append('<path class="rim" fill-rule="evenodd" d="%s%s"/>' % (ellipse(p, r[i], z), inner))
+            o.append('<path class="lip" fill-rule="evenodd" d="%s%s"/>' % (ellipse(p, r[i], z), inner))
             continue
         o.append('<path class="inside" fill-rule="evenodd" d="%s%s"/><path class="fine" d="%s"/>' % (inner, ellipse(p, r[up] - thick, up * step), inner))
         o.append('<path class="wall" d="%sL%s %sA%s %s 0 0 1 %s %sZ"/><path class="fine" d="%s%s"/>' % ((near,) + tuple(num(v) for v in (
@@ -183,7 +214,7 @@ def draw(theme):
     back.append(slab(C, 42, 30, 0, 6))
     cup(front, K)
 
-    # the one copper line, in the order in which the signal runs
+    # the one copper line, in the order in which the current runs
     lift = 19
     lever = [R.at(0, 0, lift), R.at(64, 0, lift)]
     into_flap, off_flap = C.at(-42, 4, 4), C.at(42, 0, 19)
@@ -213,40 +244,61 @@ def draw(theme):
         return "%.2f%%" % (100 * seconds / LOOP)
 
     for i, r in enumerate(runs):
-        gone = when[i] + (length(r) + DASH) / SPEED
-        css.append("@keyframes r%d{0%%,%s{stroke-dashoffset:%d}%s,to{stroke-dashoffset:%s}}.r%d{animation:r%d %gs linear infinite}"
-                   % (i, pc(when[i]), DASH, pc(gone), num(-length(r) - 2), i, i, LOOP))
+        way = length(r) + TAIL + 2
+        css.append("@keyframes r%d{0%%,%s{stroke-dashoffset:var(--k)}%s,to{stroke-dashoffset:calc(var(--k) - %.0fpx)}}.r%d{animation:r%d %gs linear infinite}"
+                   % (i, pc(when[i]), pc(when[i] + way / SPEED), way, i, i, LOOP))
     css += [
         "@keyframes press{0%%,%s{transform:rotate(5deg)}%s,%s{transform:rotate(-2deg)}%s,to{transform:rotate(5deg)}}" % (pc(at_flap - .35), pc(at_flap), pc(at_flap + .3), pc(at_flap + .9)),
-        "@keyframes warm{0%%,%s{opacity:0}%s,%s{opacity:1}%s,to{opacity:0}}" % (pc(at_cup + .5), pc(cool), pc(cool + 1.6), pc(cool + 4.2)),
+        # a spark where the plates meet, gone before one can count its arms
+        "@keyframes spark{0%%,%s{opacity:0}%s{opacity:1}%s{opacity:.35}%s{opacity:1}%s,to{opacity:0}}" % tuple(pc(at_flap + d) for d in (-.04, 0, .08, .13, .34)),
+        # copper that warms glows dark red first, then orange, and goes out the same way
+        ("@keyframes warm{0%%,%s{opacity:0;stroke:RED}%s{opacity:.9;stroke:RED}%s,%s{opacity:1;stroke:HOT}%s{opacity:.8;stroke:RED}%s,to{opacity:0;stroke:RED}}" % tuple(
+            pc(m) for m in (at_cup + .5, at_cup + 1.4, cool + .2, cool + 1.5, cool + 3.2, cool + 4.4))).replace("RED", t["red"]).replace("HOT", t["hot"]),
         "@keyframes heat{0%%,%s{opacity:0;transform:translateY(8px)}%s{opacity:.85}%s,to{opacity:0;transform:translateY(-10px)}}" % (pc(cool - .3), pc(cool + 1.2), pc(cool + 4)),
-        ".press{animation:press %gs ease-in-out infinite}.warm{animation:warm %gs linear infinite}.heat{animation:heat %gs ease-out infinite}" % (LOOP, LOOP, LOOP),
-        "@keyframes lit{0%%,%s{opacity:0}%s{opacity:1}%s,to{opacity:0}}" % (pc(at_sheet), pc(at_sheet + .12), pc(at_sheet + 2.2)),
+        "@keyframes lit{0%%,%s{opacity:0}%s,%s{opacity:1}%s,to{opacity:0}}" % tuple(pc(at_sheet + d) for d in (0, .1, .7, 1.25)),
         "@keyframes spread{0%%,%s{opacity:0;transform:scale(.2)}%s{opacity:1}%s,to{opacity:0;transform:scale(1)}}" % (pc(at_sheet + .5), pc(at_sheet + .6), pc(at_sheet + 2.2)),
-        ".lit{animation:lit %gs linear infinite}.spread{animation:spread %gs ease-out infinite}" % (LOOP, LOOP),
+        ".press{animation:press %gs ease-in-out infinite}.warm,.glow{animation:warm %gs linear infinite}.heat{animation:heat %gs ease-out infinite}.spark{animation:spark %gs linear infinite}"
+        ".lit{animation:lit %gs linear infinite}.spread{animation:spread %gs ease-out infinite}" % ((LOOP,) * 6),
     ]
 
     head = ("<style>"
-            ".clay,.top,.rim{fill:url(#clay)}.side{fill:%(side)s}.wall{fill:url(#clay);stroke:none}.inside{fill:url(#in);stroke:none}"
-            ".clay,.top,.side,.fine,.rim,.strip{stroke:%(edge)s;stroke-opacity:%(line)s;stroke-width:.75;stroke-linejoin:round}.fine{fill:none}"
-            ".plate{fill:%(copper)s;stroke:none}.strip{fill:url(#clay)}.cu{fill:%(copper)s}"
-            ".c,.p,.g{fill:none;stroke-linecap:round;stroke-linejoin:round}.c{stroke:%(copper)s;stroke-width:2.6}"
-            ".p{stroke:%(hot)s;stroke-width:3.4}.g{stroke:%(hot)s;stroke-width:9;stroke-opacity:.28}"
-            ".p,.g{stroke-dasharray:%(dash)d 4000;stroke-dashoffset:%(dash)d}.end{fill:%(copper)s}"
-            ".warm{fill:none;stroke:%(hot)s;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}.heat{fill:none;stroke:%(hot)s;stroke-width:2;stroke-linecap:round;opacity:0}"
-            ".press{transform:rotate(5deg)}.lit{fill:%(hot)s;opacity:0}.spread{fill:none;stroke:%(hot)s;stroke-width:2.2;opacity:0;transform-box:fill-box;transform-origin:center}"
-            "text{font:13px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:%(soft)s;text-anchor:middle}"
-            ".h{font-weight:600;fill:%(ink)s}.still{display:none}" % dict(t, dash=DASH))
-    foot = ("@media (prefers-reduced-motion:reduce){.p,.g,.press,.warm,.heat,.lit,.spread{animation:none}.moves{display:none}.still{display:inline}}</style>")
+            ".clay,.top,.lip{fill:url(#clay)}.side{fill:%(side)s}.wall{fill:url(#clay);stroke:none}.inside{fill:url(#in);stroke:none}"
+            ".clay,.top,.side,.fine,.lip,.strip{stroke:%(edge)s;stroke-opacity:%(line)s;stroke-width:.75;stroke-linejoin:round}.fine{fill:none}"
+            ".strip{fill:url(#clay)}.plate,.cu{fill:url(#cu)}.end{fill:%(cu)s;stroke:%(cu_dark)s;stroke-width:.9}"
+            "use,.spark,.heat,.spread{fill:none;stroke-linecap:round;stroke-linejoin:round}"
+            # the wire: its shaded edge, the copper, and the light along it
+            ".rim{stroke:%(cu_dark)s;stroke-width:3.3}.ln{stroke:%(cu)s;stroke-width:2.4}.shine{stroke:%(cu_light)s;stroke-width:.75;transform:translate(-.2px,-.55px)}" % t
+            # the current: every part of it has its head at the same place and its own length (--k)
+            + "".join(".g%d{--k:%dpx;stroke:%s;stroke-width:%s;stroke-opacity:%s}" % (n, k, t["el_" + c], w, o) for n, (k, w, o, c) in enumerate(GLOW)) +
+            (".p{--k:42px;stroke:%(el)s;stroke-width:3.6}.core{--k:27px;stroke:%(el_core)s;stroke-width:1.5}.zap{--k:48px;stroke:%(el)s;stroke-width:.8}"
+             ".now{stroke-dasharray:var(--k) 4000;stroke-dashoffset:var(--k)}.spark{stroke:%(el)s;stroke-width:1.1;opacity:0}"
+             ".warm{stroke:%(hot)s;stroke-width:3;opacity:0}.glow{stroke:%(hot)s;stroke-width:8;stroke-opacity:.17;opacity:0}.wide{stroke-width:15;stroke-opacity:.09}"
+             ".heat{stroke:%(steam)s;stroke-width:1.9;opacity:0}"
+             ".press{transform:rotate(5deg)}.lit{fill:%(el_lit)s;stroke:%(el)s;stroke-width:1.1;stroke-linejoin:round;opacity:0}"
+             ".spread{stroke:%(el)s;stroke-width:1.8;opacity:0;transform-box:fill-box;transform-origin:center}"
+             "text{font:13px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:%(soft)s;text-anchor:middle}"
+             ".h{font-weight:600;fill:%(ink)s}.still{display:none}" % t))
+    foot = "@media (prefers-reduced-motion:reduce){.now,.press,.warm,.glow,.heat,.spark,.lit,.spread{animation:none}.moves{display:none}.still{display:inline}}</style>"
     (_, y0), (_, y1) = K.at(0, -50, 104), K.at(0, 50, 104)
+    def blend(name, way, *stops):
+        return '<linearGradient id="%s" %s>%s</linearGradient>' % (name, way, "".join('<stop offset="%s" stop-color="%s"/>' % (at, t[c]) for at, c in stops))
+    copper = {"signals": blend("cu", 'x2="1" y2=".35"', (0, "cu_dark"), (.16, "cu"), (.42, "cu_light"), (.6, "cu"), (1, "cu_dark")),
+              "materials": "", "form": blend("cu", 'x2="1" y2=".3"', (0, "cu"), (.34, "cu_soft"), (.62, "cu"), (1, "cu_deep"))}
     paint = ('<linearGradient id="clay"><stop stop-color="%s"/><stop offset=".3" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>' % t["clay"]
              + '<linearGradient id="in" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="%s" y2="%s"><stop stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>' % ((num(y0), num(y1)) + t["inside"]))
 
-    def run(i):
-        return '<use href="#l%d" class="c"/><use href="#l%d" class="g r%d"/><use href="#l%d" class="p r%d"/>' % ((i,) * 5)
+    def run(i, glow=()):
+        """One run of the line: the wire, what glows in it, and the current with a thin crackle beside it."""
+        return "".join('<use href="#l%d" class="%s"/>' % (i, c) for c in ("rim", "ln") + tuple(glow) + ("shine",)) + "".join(
+            '<use href="#%s%d" class="now %s r%d"/>' % ("z" if c == "zap" else "l", i, c, i) for c in ["g%d" % n for n in range(len(GLOW))] + ["p", "core", "zap"])
 
     def end(x, y):
-        return '<circle class="end" cx="%s" cy="%s" r="3.6"/>' % (num(x), num(y))
+        return '<circle class="end" cx="%s" cy="%s" r="3.4"/>' % (num(x), num(y))
+
+    def sparks(x, y, arms):
+        """Short jagged arms that jump from one spot, each given by its angle and its length."""
+        return '<path class="spark" d="%s"/>' % "".join(
+            path(crackle([(x + 2 * math.cos(a), y + 2 * math.sin(a)), (x + n * math.cos(a), y + n * math.sin(a))], 2.2, k)) for k, (a, n) in enumerate(arms))
 
     # the plastic: the line comes in, goes round the resistor, over its bar, and across the flap
     plastic = back + [
@@ -255,11 +307,12 @@ def draw(theme):
         slab(Place(*R.at(30, 0, 13), 0), 34, 5.5, 0, 5, 5), run(1),
         # the flap is hinged on the right, where the line leaves it
         '<g class="press" style="transform-origin:%spx %spx">%s</g>' % (num(off_flap[0]), num(off_flap[1]), slab(C, 42, 30, 16, 22)),
+        sparks(*C.at(-40, 18, 10), [(math.radians(d), n) for d, n in ((118, 13), (152, 17), (186, 12), (214, 16), (84, 10))]),
         run(2)]
 
     # the porcelain: the line climbs through the wall of the cup and warms it
     steam = K.at(0, 0, 104)[1] - 30
-    porcelain = [run(2)] + front + [run(3), '<use href="#l3" class="warm"/>'] + [
+    porcelain = [run(2)] + front + [run(3, ("glow wide", "glow", "warm"))] + [
         '<path class="heat" d="M%s %sq-7 -7 0 -14t0 -14"/>' % (num(K.x + dx), num(steam)) for dx in (-20, 0, 20)] + [run(4)]
 
     # the weave: the line becomes one of its strips
@@ -283,7 +336,8 @@ def draw(theme):
         out[name] = "\n".join(
             ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="%d 0 282 %d" width="282" height="%d" role="img" aria-label="%s">' % (cut, H, H, what),
              head + "".join(keep) + foot,
-             "<defs>" + paint + "".join('<path id="l%d" d="%s"/>' % (i, path(runs[i])) for i in used) + "</defs>"] + body +
+             "<defs>" + paint + copper[name] + "".join('<path id="l%d" d="%s"/><path id="z%d" pathLength="%.1f" d="%s"/>' % (
+                 i, path(runs[i]), i, length(runs[i]), path(crackle(runs[i], 3.4, i))) for i in used) + "</defs>"] + body +
             ['<text class="h" x="%d" y="226">%s</text><text x="%d" y="244">%s</text>' % (cut + 141, title, cut + 141, where), "</svg>"])
     return out
 

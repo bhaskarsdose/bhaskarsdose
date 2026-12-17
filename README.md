@@ -2,11 +2,11 @@
 
 I am **Bhaskar Dutt**, a PhD fellow in Human-Centred Computing at the University of Copenhagen, advised by [Dr Daniel Ashbrook](http://www.danielashbrook.com/).
 
-I make everyday objects **interactive from the material up**: a mug that senses your touch, a vessel that heats itself, with no electronics added on. The same material that gives the object its strength, heat tolerance and shape also does the sensing and carries the power.
+I make everyday objects **interactive from the material up**, for example a mug that senses your touch or a vessel that heats itself. Instead of adding electronics onto an object, I use the material it is made of to do the sensing and carry the power.
 
-<mark>I am looking for a postdoc position from autumn 2027.</mark> My [research statement](https://www.bhaskar-dutt.com/files/Bhaskar_Dutt_Research_Statement.pdf) says what I want to do next, and you can reach me at [bd@di.ku.dk](mailto:bd@di.ku.dk).
+<mark>I am looking for a postdoc position from autumn 2027.</mark> What I want to do next is in my [research statement](https://www.bhaskar-dutt.com/files/Bhaskar_Dutt_Research_Statement.pdf), and you can reach me at [bd@di.ku.dk](mailto:bd@di.ku.dk).
 
-**The vase** is my GitHub history, printed in clay. Each layer is one month, from the first at the foot to this one at the rim. It is wide where I was busy here, and copper marks the days. The slim neck is 2022 to 2025: I moved to Copenhagen for the PhD and made things out of plastic and porcelain instead of repositories. The nozzle stands over today, and the vase is printed anew every morning.
+**The vase** is my GitHub history. Each layer is one month, starting from the bottom, and copper marks the days when I did something here. It gets slim from 2022 to 2025, when I moved to Copenhagen for the PhD and did not put much on GitHub. A script prints it again every day.
 
 <sub><!-- contributions -->389 contributions on 92 days since May 2018, 110 of them this year.<!-- /contributions --><br><!-- repositories -->20 public repositories of my own, most of them in C++, Python, Swift and C.<!-- /repositories --></sub>
 
@@ -16,27 +16,27 @@ I make everyday objects **interactive from the material up**: a mug that senses 
 
 ### What I work on
 
-Today we make things interactive by adding electronics onto them, with the object serving only as a housing. Three barriers keep an object's own material from carrying its interaction, and my dissertation takes them on in turn, each in a different material.
+Every material has electrical properties, and I want to use them for interaction. So far I have worked with plastic, porcelain and soft woven strips, and each one is hard for a different reason.
 
 <p align="center"><a href="https://www.bhaskar-dutt.com/#impedius"><picture><source media="(prefers-color-scheme: dark)" srcset="art/signals-dark.svg"><img width="282" src="art/signals-light.svg" alt="Signals, in 3D-printed plastic: a copper line runs through a round printed resistor and a capacitor flap."></picture></a><a href="https://www.bhaskar-dutt.com/#porcelain"><picture><source media="(prefers-color-scheme: dark)" srcset="art/materials-dark.svg"><img width="282" src="art/materials-light.svg" alt="Materials and process, in porcelain with copper inside: the same line climbs through the wall of a cup and warms it."></picture></a><a href="https://doi.org/10.1145/3830397.3841704"><picture><source media="(prefers-color-scheme: dark)" srcset="art/form-dark.svg"><img width="282" src="art/form-light.svg" alt="Form, in soft woven strips: the line becomes one strip of a moving woven sheet, which lights up where it is touched."></picture></a></p>
 
-**Signals.** Ordinary touch hardware collapses everything in a circuit into one number, its impedance:
+**Signals.** Commercial touch hardware mixes everything in a circuit into one number, its impedance:
 
 $$Z = R + j\left(\omega L - \frac{1}{\omega C}\right)$$
 
-[Impedius](https://www.bhaskar-dutt.com/#impedius) reads the parts of that number separately. A resistor and a capacitor, printed as plain geometry, can then share the same two wires and each still report its own value, with no batteries or chips in the object. Over 96 printed samples the mean error was 4.63 pF for the capacitors and 13.85 kΩ for the resistors.
+[Impedius](https://www.bhaskar-dutt.com/#impedius) reads the parts of that number separately. So a printed resistor and a printed capacitor can share the same two wires, and each one still gives its own value, with no batteries or chips in the object. Over 96 printed samples the mean error was 4.63 pF for the capacitors and 13.85 kΩ for the resistors.
 
-**Materials and process.** The kiln that makes ceramic durable destroys embedded conductors. I carry copper structures through the kiln inside porcelain prints, so that one fired object is at once vessel, heater, sensor and circuit. It began as my [MSc thesis](https://doi.org/10.5281/zenodo.21270339), where a single-nozzle clay printer learned to print both materials, and continues in work now under review at CHI 2027.
+**Materials and process.** Ceramic is durable and can take heat, but the kiln destroys any electronics you put inside it. So I print porcelain with copper inside that survives the firing, and the finished object can sense touch or heat itself. It started with my [MSc thesis](https://doi.org/10.5281/zenodo.21270339) and is now my main project, under review at CHI 2027.
 
-**Form.** The soft, complex shapes we most want to touch break fixed electrode layouts. In ongoing work I join soft conductive and non-conductive strips, so that the same weave that forms a deformable 3D object also forms its touch-sensing layout.
+**Form.** Soft things bend and stretch, but touch sensing needs electrodes that stay in place. In my ongoing work I join soft conductive and non-conductive strips, so the weave that gives the object its shape also senses touch.
 
-The full argument is in [From Plastic to Porcelain and Beyond](https://doi.org/10.1145/3830397.3841704), my UIST 2026 Doctoral Symposium paper. My background is electrical and electronics engineering, so I care especially about **passive, batteryless interaction**.
+The longer version is in my UIST 2026 Doctoral Symposium paper, [From Plastic to Porcelain and Beyond](https://doi.org/10.1145/3830397.3841704). My bachelor's is in Electrical & Electronics Engineering, and with that background I care especially about **passive, batteryless interaction**.
 
 ### Projects
 
 <a href="https://www.bhaskar-dutt.com/#porcelain"><img width="100%" src="art/photos/porcelain.jpg" alt="Fired and glazed porcelain pieces on a white table: a planter, a lamp, a hedgehog, a mug, a kettle on its plate and a cup."></a>
 
-**[Metal and porcelain, printed together](https://www.bhaskar-dutt.com/#porcelain)** · current PhD work<br>Everyday ceramic objects that sense touch or heat themselves through their own walls. A paper is under review at CHI 2027; the details open once the decision is confirmed.
+**[Metal and porcelain, printed together](https://www.bhaskar-dutt.com/#porcelain)** · current PhD work<br>Everyday ceramic objects that sense touch or heat themselves. The paper is under review at CHI 2027.
 
 <br>
 
@@ -50,7 +50,7 @@ The full argument is in [From Plastic to Porcelain and Beyond](https://doi.org/1
 
 <a href="https://www.bhaskar-dutt.com/#fedt"><img align="left" width="300" src="art/photos/fedt.webp" alt="A hand measuring small printed cubes with digital calipers."></a>
 
-**[FEDT](https://www.bhaskar-dutt.com/#fedt)** · UIST 2025<br>An open tool, and a small language under it, for designing and executing fabrication experiments in HCI. We used it to model 42 experiments from 10 papers.
+**[FEDT](https://www.bhaskar-dutt.com/#fedt)** · UIST 2025<br>An open tool with its own small language, for designing and running fabrication experiments in HCI. We used it to model 42 experiments from 10 papers.
 
 [Paper](https://doi.org/10.1145/3746059.3747739) · [Video](https://www.youtube.com/watch?v=hNovD32BFOU) · [Code](https://github.com/valkyriesavage/FEDT)
 
@@ -58,7 +58,7 @@ The full argument is in [From Plastic to Porcelain and Beyond](https://doi.org/1
 
 <a href="https://www.bhaskar-dutt.com/#thesis"><img align="left" width="300" src="art/photos/thesis.webp" alt="A ceramic circuit board powering four green LEDs along its edge."></a>
 
-**[Metal infused FDM clay 3D printing](https://www.bhaskar-dutt.com/#thesis)** · MSc thesis, 2025<br>Two ways to make a single-nozzle clay printer print porcelain and copper in one object, and what that makes possible: a ceramic circuit board (in the picture), a heating pad, a touchpad and a bunny mug.
+**[Metal infused FDM clay 3D printing](https://www.bhaskar-dutt.com/#thesis)** · MSc thesis, 2025<br>Two ways to print porcelain and copper in one object with a single-nozzle clay printer. I used them to make a ceramic circuit board (in the picture), a heating pad, a touchpad and a bunny mug.
 
 [Thesis](https://doi.org/10.5281/zenodo.21270339)
 
@@ -78,7 +78,7 @@ The full argument is in [From Plastic to Porcelain and Beyond](https://doi.org/1
 
 **[Captibles](https://www.bhaskar-dutt.com/#captibles)** · 3D-printed everyday objects that bring rich, tangible functionality to smartphones. [Video](https://www.youtube.com/watch?v=zxb4_EOf59Y) · [Repository](https://github.com/bhaskarsdose/Captibles)
 
-**[pitARa](https://www.bhaskar-dutt.com/#pitara)** · a tangible toolkit that helps children of different ages with problem solving: one cube that senses touch, motion and sound, and skins that turn it into a ball, a dinosaur or a spaceship.
+**[pitARa](https://www.bhaskar-dutt.com/#pitara)** · a tangible toolkit that helps children of different ages with problem solving. One cube senses touch, motion and sound, and its skins turn it into a ball, a dinosaur or a spaceship.
 
 ### Code from before the PhD
 
@@ -98,7 +98,7 @@ Embedded systems and robots, 2018 to 2021.
 
 ### Also
 
-PhD Community Award 2024, Department of Computer Science, University of Copenhagen. Reviewer for CHI, UIST, TEI, DIS and IMWUT. Student Volunteer Chair of SCF 2024. And I run, not fast: the Copenhagen Marathon in 2024 was the longest so far.
+PhD Community Award 2024, Department of Computer Science, University of Copenhagen. Reviewer for CHI, UIST, TEI, DIS and IMWUT. Student Volunteer Chair of SCF 2024. I also run, but I am definitely not fast :) My longest run so far is the Copenhagen Marathon in 2024.
 
 <sub>The vase and the copper line are drawn by [two small Python scripts](https://github.com/bhaskarsdose/bhaskarsdose/tree/main/tools) in this repository.</sub>
 

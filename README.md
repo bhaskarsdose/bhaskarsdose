@@ -8,7 +8,7 @@ I make everyday objects **interactive from the material up**, for example a mug 
 
 **The vase** is my GitHub history. Each layer is one month, starting from the bottom, and copper marks the days when I did something here. It gets slim from 2022 to 2025, when I moved to Copenhagen for the PhD and did not put much on GitHub. A script prints it again every day.
 
-<sub><!-- contributions -->393 contributions on 93 days since May 2018, 114 of them this year.<!-- /contributions --><br><!-- repositories -->20 public repositories of my own, most of them in C++, Python, Swift and C.<!-- /repositories --></sub>
+<sub><!-- contributions -->394 contributions on 93 days since May 2018, 115 of them this year.<!-- /contributions --><br><!-- repositories -->20 public repositories of my own, most of them in C++, Python, Swift and C.<!-- /repositories --></sub>
 
 [Website](https://www.bhaskar-dutt.com) · [Papers](https://www.bhaskar-dutt.com/#publications) · [CV](https://github.com/bhaskarsdose/Bhaskar-CV) · [Scholar](https://scholar.google.com/citations?user=TYxeYSoAAAAJ&hl=en) · [LinkedIn](https://www.linkedin.com/in/bhaskarsdose/)
 

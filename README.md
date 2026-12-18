@@ -18,7 +18,7 @@ I make everyday objects **interactive from the material up**, for example a mug 
 
 Every material has electrical properties, and I want to use them for interaction. So far I have worked with plastic, porcelain and soft woven strips, and each one is hard for a different reason.
 
-<p align="center"><a href="https://www.bhaskar-dutt.com/#impedius"><picture><source media="(prefers-color-scheme: dark)" srcset="art/signals-dark.svg"><img width="282" src="art/signals-light.svg" alt="Signals, in 3D-printed plastic: a copper line runs through a round printed resistor and a capacitor flap."></picture></a><a href="https://www.bhaskar-dutt.com/#porcelain"><picture><source media="(prefers-color-scheme: dark)" srcset="art/materials-dark.svg"><img width="282" src="art/materials-light.svg" alt="Materials and process, in porcelain with copper inside: the same line climbs through the wall of a cup and warms it."></picture></a><a href="https://doi.org/10.1145/3830397.3841704"><picture><source media="(prefers-color-scheme: dark)" srcset="art/form-dark.svg"><img width="282" src="art/form-light.svg" alt="Form, in soft woven strips: the line becomes one strip of a moving woven sheet, which lights up where it is touched."></picture></a></p>
+<p align="center"><a href="https://www.bhaskar-dutt.com/#impedius"><picture><source media="(prefers-color-scheme: dark)" srcset="art/signals-dark.svg"><img width="282" src="art/signals-light.svg" alt="Signals, in 3D-printed plastic: a copper line runs through a round printed resistor and a capacitor flap."></picture></a><a href="https://www.bhaskar-dutt.com/#porcuprint"><picture><source media="(prefers-color-scheme: dark)" srcset="art/materials-dark.svg"><img width="282" src="art/materials-light.svg" alt="Materials and process, in porcelain with copper inside: the same line climbs through the wall of a cup and warms it."></picture></a><a href="https://doi.org/10.1145/3830397.3841704"><picture><source media="(prefers-color-scheme: dark)" srcset="art/form-dark.svg"><img width="282" src="art/form-light.svg" alt="Form, in soft woven strips: the line becomes one strip of a moving woven sheet, which lights up where it is touched."></picture></a></p>
 
 **Signals.** Commercial touch hardware mixes everything in a circuit into one number, its impedance:
 
@@ -26,7 +26,7 @@ $$Z = R + j\left(\omega L - \frac{1}{\omega C}\right)$$
 
 [Impedius](https://www.bhaskar-dutt.com/#impedius) reads the parts of that number separately. So a printed resistor and a printed capacitor can share the same two wires, and each one still gives its own value, with no batteries or chips in the object. Over 96 printed samples the mean error was 4.63 pF for the capacitors and 13.85 kΩ for the resistors.
 
-**Materials and process.** Ceramic is durable and can take heat, but the kiln destroys any electronics you put inside it. So I print porcelain with copper inside that survives the firing, and the finished object can sense touch or heat itself. It started with my [MSc thesis](https://doi.org/10.5281/zenodo.21270339) and is now my main project, under review at CHI 2027.
+**Materials and process.** Ceramic is durable and can take heat, but the kiln destroys any electronics you put inside it. So I print porcelain with copper inside that survives the firing, and the finished object can sense touch or heat itself. It started with my [MSc thesis](https://doi.org/10.5281/zenodo.21270339) and is now my main project, [PorCuPrint](https://www.bhaskar-dutt.com/#porcuprint) (CHI 2027).
 
 **Form.** Soft things bend and stretch, but touch sensing needs electrodes that stay in place. In my ongoing work I join soft conductive and non-conductive strips, so the weave that gives the object its shape also senses touch.
 
@@ -34,9 +34,9 @@ The longer version is in my UIST 2026 Doctoral Symposium paper, [From Plastic to
 
 ### Projects
 
-<a href="https://www.bhaskar-dutt.com/#porcelain"><img width="100%" src="art/photos/porcelain.jpg" alt="Fired and glazed porcelain pieces on a white table: a planter, a lamp, a hedgehog, a mug, a kettle on its plate and a cup."></a>
+<a href="https://www.bhaskar-dutt.com/#porcuprint"><img width="100%" src="art/photos/porcuprint.jpg" alt="Fired and glazed porcelain pieces on a white table: a plant pot, a lamp, a porcupine, a mug, a kettle on the cooktop and a cup."></a>
 
-**[Metal and porcelain, printed together](https://www.bhaskar-dutt.com/#porcelain)** · current PhD work<br>Everyday ceramic objects that sense touch or heat themselves. The paper is under review at CHI 2027.
+**[PorCuPrint](https://www.bhaskar-dutt.com/#porcuprint)** · CHI 2027<br>Everyday ceramic objects that sense touch or heat themselves. The paper will appear at CHI 2027, and you can download the five models on my website.
 
 <br>
 

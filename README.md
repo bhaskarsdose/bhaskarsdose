@@ -36,7 +36,7 @@ The longer version is in my UIST 2026 Doctoral Symposium paper, [From Plastic to
 
 <a href="https://www.bhaskar-dutt.com/#porcuprint"><img width="100%" src="art/photos/porcuprint.jpg" alt="Fired and glazed porcelain pieces on a white table: a plant pot, a lamp, a porcupine, a mug, a kettle on the cooktop and a cup."></a>
 
-**[PorCuPrint](https://www.bhaskar-dutt.com/#porcuprint)** · CHI 2027<br>Everyday ceramic objects that sense touch or heat themselves. The paper will appear at CHI 2027, and you can download the five models on my website.
+**[PorCuPrint: 3D printing Electrically Interactive Clay Objects](https://www.bhaskar-dutt.com/#porcuprint)** · CHI 2027<br>The paper will appear at CHI 2027, and you can download the five models on my website.
 
 <br>
 

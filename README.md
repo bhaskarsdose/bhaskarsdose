@@ -26,7 +26,7 @@ $$Z = R + j\left(\omega L - \frac{1}{\omega C}\right)$$
 
 [Impedius](https://www.bhaskar-dutt.com/#impedius) reads the parts of that number separately. So a printed resistor and a printed capacitor can share the same two wires, and each one still gives its own value, with no batteries or chips in the object. Over 96 printed samples the mean error was 4.63 pF for the capacitors and 13.85 kΩ for the resistors.
 
-**Materials and process.** Ceramic is durable and can take heat, but the kiln destroys any electronics you put inside it. So I print porcelain with copper inside that survives the firing, and the finished object can sense touch or heat itself. It started with my [MSc thesis](https://doi.org/10.5281/zenodo.21270339) and is now my main project, [PorCuPrint](https://www.bhaskar-dutt.com/#porcuprint) (CHI 2027).
+**Materials and process.** Ceramic is durable and can take heat, but the kiln destroys any electronics you put inside it. So I print porcelain with copper inside that survives the firing, and the finished object can sense touch or heat itself. It started with my [MSc thesis](https://doi.org/10.5281/zenodo.21270339) and became [PorCuPrint](https://www.bhaskar-dutt.com/#porcuprint) (CHI 2027).
 
 **Form.** Soft things bend and stretch, but touch sensing needs electrodes that stay in place. In my ongoing work I join soft conductive and non-conductive strips, so the weave that gives the object its shape also senses touch.
 
